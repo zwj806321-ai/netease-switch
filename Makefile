@@ -6,8 +6,8 @@ TARGET          := netease-switch
 BUILD           := build
 SOURCES         := source source/ui source/pages source/player source/network source/models
 INCLUDES        := source include
-ROMFS           := romfs
-ICON            := icon.jpg
+ROMFS           :=
+ICON            :=
 
 # --- devkitA64 ---
 ifeq ($(strip $(DEVKITPRO)),)
@@ -28,13 +28,8 @@ CXXFLAGS += -I$(CURDIR)/include
 
 # --- NRO metadata ---
 APP_TITLE   := Netease Switch
-APP_AUTHOR  := Homebrew
+APP_AUTHOR  := zwj806321-ai
 APP_VERSION := 0.1.0
-
-# --- RomFS (fonts, assets) ---
-ifneq ($(strip $(ROMFS)),)
-  export ROMFSFLAGS := --romfs=$(CURDIR)/$(ROMFS)
-endif
 
 # --- Clean ---
 clean:
