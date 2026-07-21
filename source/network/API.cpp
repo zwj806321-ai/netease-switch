@@ -7,6 +7,7 @@
 
 #include "API.h"
 #include "HttpClient.h"
+#include <SDL2/SDL.h>
 #include <json.hpp>
 #include <sstream>
 
@@ -165,7 +166,7 @@ bool API::getSongUrl(long long songId, std::string& url) {
 bool API::search(const std::string& keywords, int limit, SearchResult& result) {
     result.songs.clear();
 
-    std::string encoded = HttpClient::urlEncode(keywords);
+    std::string encoded = HttpClient::getInstance().urlEncode(keywords);
     std::string url = "/search?keywords=" + encoded +
                       "&type=1&limit=" + std::to_string(limit);
     std::string response;

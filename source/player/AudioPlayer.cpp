@@ -5,6 +5,7 @@
 
 #include "AudioPlayer.h"
 #include "../network/API.h"
+#include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 
 AudioPlayer& AudioPlayer::getInstance() {
@@ -160,13 +161,17 @@ bool AudioPlayer::isPaused() const {
 }
 
 double AudioPlayer::getPosition() const {
+    // Mix_GetMusicPosition not available on Switch SDL2_mixer
     if (!m_playing || !m_currentMusic) return 0.0;
-    return Mix_GetMusicPosition(m_currentMusic);
+    return 0.0;  // TODO: track position manually
 }
 
 double AudioPlayer::getDuration() const {
-    if (!m_currentMusic) return 0.0;
-    return Mix_MusicDuration(m_currentMusic);
+    // Mix_MusicDuration not available on Switch SDL2_mixer
+    if (m_currentIndex >= 0 && m_currentIndex < (int)m_playlist.size()) {
+        return m_playlist[m_currentIndex].durationMs / 1000.0;
+    }
+    return 0.0;
 }
 
 double AudioPlayer::getProgress() const {

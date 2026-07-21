@@ -7,6 +7,7 @@
 
 #include <string>
 #include <functional>
+#include <SDL2/SDL_mixer.h>
 #include "../models/Models.h"
 
 class AudioPlayer {

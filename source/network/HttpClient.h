@@ -60,7 +60,7 @@ public:
     /**
      * @brief URL 编码
      */
-    static std::string urlEncode(const std::string& value);
+    std::string urlEncode(const std::string& value);
 
 private:
     HttpClient();

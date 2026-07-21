@@ -50,7 +50,7 @@ public:
 
     // --- 渲染 ---
     virtual void render(SDL_Renderer* renderer);
-    void setNeedsDisplay();
+    virtual void setNeedsDisplay();
     bool needsDisplay() const;
 
     // --- 圆角绘制辅助 ---

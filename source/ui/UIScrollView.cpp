@@ -145,12 +145,12 @@ void UIScrollView::render(SDL_Renderer* renderer) {
 
     // 子视图（偏移）
     for (UIView* child : m_subviews) {
-        if (!child->m_hidden) {
+        if (!child->isHidden()) {
             SDL_Rect childViewport = {
-                viewport.x + child->m_frame.x - m_offsetX,
-                viewport.y + child->m_frame.y - m_offsetY,
-                child->m_frame.w,
-                child->m_frame.h
+                viewport.x + child->getX() - m_offsetX,
+                viewport.y + child->getY() - m_offsetY,
+                child->getWidth(),
+                child->getHeight()
             };
             SDL_RenderSetViewport(renderer, &childViewport);
             child->render(renderer);
