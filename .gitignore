@@ -1,0 +1,9 @@
+build/
+netease-switch.nro
+netease-switch.elf
+netease-switch.nacp
+netease-switch.nso
+*.o
+*.d
+romfs/fonts/*.otf
+romfs/fonts/*.ttf
